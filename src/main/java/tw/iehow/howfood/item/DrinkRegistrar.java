@@ -1,5 +1,6 @@
 package tw.iehow.howfood.item;
 
+import net.minecraft.util.Prediction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.food.FoodProperties;
@@ -46,7 +47,7 @@ public class DrinkRegistrar extends PolymerItemRegistrar<DrinkEntries.Drink> {
         @Override
         public ItemStack finishUsingItem(ItemStack stack, Level world, LivingEntity user) {
             Player playerEntity = (Player) user;
-            ItemEntity item = playerEntity.drop(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(HowFood.MOD_ID, "bottle")).getDefaultInstance(), true);
+            ItemEntity item = playerEntity.drop(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(HowFood.MOD_ID, "bottle")).getDefaultInstance(), true, Prediction.SERVER_ONLY);
             Objects.requireNonNull(item).setPickUpDelay(0);
             stack.shrink(1);
             return stack;

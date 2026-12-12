@@ -1,6 +1,6 @@
 package tw.iehow.howfood.item.base;
 
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.world.item.Item;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Registry;
@@ -28,7 +28,7 @@ public abstract class PolymerItemRegistrar<T> {
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(HowFood.MOD_ID, name));
         Item item = itemFactory.apply(settings.setId(itemKey));
         Registry.register(BuiltInRegistries.ITEM, itemKey, item);
-        ItemGroupEvents.modifyEntriesEvent(ItemsGroup.ITEM_GROUP_KEY).register(itemGroup -> itemGroup.accept(item));
+        CreativeModeTabEvents.modifyOutputEvent(ItemsGroup.ITEM_GROUP_KEY).register(output -> output.accept(item));
         registeredCount++;
     }
 }

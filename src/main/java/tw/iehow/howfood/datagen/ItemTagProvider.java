@@ -1,7 +1,7 @@
 package tw.iehow.howfood.datagen;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.core.HolderLookup;
@@ -14,14 +14,14 @@ import tw.iehow.howfood.item.entries.IngredientEntries;
 
 import java.util.concurrent.CompletableFuture;
 
-public class ItemTagProvider extends FabricTagProvider.ItemTagProvider {
+public class ItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
     public static final TagKey<Item> HOWFOOD_TAG = TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(HowFood.MOD_ID, "howfood"));
     public static final TagKey<Item> FOODS_TAG = TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(HowFood.MOD_ID, "foods"));
     public static final TagKey<Item> DRINKS_TAG = TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(HowFood.MOD_ID, "drinks"));
     public static final TagKey<Item> INGREDIENTS_TAG = TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(HowFood.MOD_ID, "ingredients"));
 
-    public ItemTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    public ItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
